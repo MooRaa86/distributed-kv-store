@@ -40,8 +40,10 @@ public class HeartbeatManager {
     }
 
     public void stop() {
-        if (heartbeatTask != null) heartbeatTask.cancel(false);
-        scheduler.shutdownNow();
+        if (heartbeatTask != null) {
+            heartbeatTask.cancel(false);
+            heartbeatTask = null;
+        }
     }
 
     public void resetIndices() {
